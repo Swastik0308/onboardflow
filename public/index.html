@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OnboardFlow · Client onboarding without the AI bill</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark">OF</span> OnboardFlow</a>
+    <span class="no-ai">NO AI INSIDE</span>
+  </header>
+  <main class="container">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Client onboarding, kept live</p>
+        <h1>Less AI bill.<br>More finished work.</h1>
+        <p class="hero-copy">Claude writes the onboarding plan. OnboardFlow saves it, publishes a client portal, and keeps every task moving after the chat ends.</p>
+      </div>
+      <div class="hero-flow" aria-label="How OnboardFlow works">
+        <div class="hero-flow-label">The handoff</div>
+        <div class="flow-row"><span class="flow-node">Claude</span><span class="flow-arrow">→</span><span class="flow-node">MCP</span><span class="flow-arrow">→</span><span class="flow-node">Your portal</span></div>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Workflow statistics">
+      <div class="stat"><div class="stat-value" id="stat-workflows">—</div><div class="stat-label">Onboarding workflows</div></div>
+      <div class="stat"><div class="stat-value" id="stat-published">—</div><div class="stat-label">Live client portals</div></div>
+      <div class="stat"><div class="stat-value" id="stat-completed">—</div><div class="stat-label">Tasks completed</div></div>
+    </section>
+
+    <div class="section-heading">
+      <div><h2>Onboarding workflows</h2><p>Created by Claude, edited by your team.</p></div>
+      <a class="button secondary" href="#mcp">Create with Claude</a>
+    </div>
+    <section class="workflow-grid" id="workflows" aria-live="polite"><div class="empty">Loading workflows…</div></section>
+
+    <section class="panel" id="reminders-panel">
+      <h2>Reminder queue</h2>
+      <p class="hero-copy">Deterministic nudges for incomplete tasks due today, overdue, or in the next two days.</p>
+      <div class="reminder-list" id="reminders"></div>
+    </section>
+
+    <section class="mcp-card" id="mcp">
+      <p class="eyebrow">The no-AI-inside connection</p>
+      <h2>Give Claude one tool. Get a real workflow.</h2>
+      <p>Connect this app as a remote MCP server. Claude supplies the copy and structured tasks; OnboardFlow only validates, saves, edits, and serves them.</p>
+      <code id="mcp-endpoint">http://localhost:3000/mcp</code>
+      <ol class="mcp-steps">
+        <li>Add <strong>/mcp</strong> as a remote MCP server in Claude.</li>
+        <li>Ask for <strong>create_onboarding_workflow</strong> with the client details and tasks.</li>
+        <li>Open the dashboard, edit anything, and publish the client portal.</li>
+      </ol>
+    </section>
+    <p class="footer">OnboardFlow · A small business that runs on your existing Claude plan</p>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

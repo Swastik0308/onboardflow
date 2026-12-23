@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Edit workflow · OnboardFlow</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark">OF</span> OnboardFlow</a>
+    <a class="button secondary small" href="/">Back to dashboard</a>
+  </header>
+  <main class="container editor-shell">
+    <div class="editor-header"><div><p class="eyebrow">Owner edit</p><h1>Workflow details</h1></div><span class="no-ai">NO AI INSIDE</span></div>
+    <div id="editor-message" class="empty">Loading workflow…</div>
+    <form id="workflow-form" class="form-card" hidden>
+      <div class="form-grid">
+        <div class="field"><label for="businessName">Your business</label><input id="businessName" name="businessName" required maxlength="160"></div>
+        <div class="field"><label for="clientName">Client</label><input id="clientName" name="clientName" required maxlength="160"></div>
+        <div class="field"><label for="clientCompany">Client company</label><input id="clientCompany" name="clientCompany" maxlength="160"></div>
+        <div class="field"><label for="clientEmail">Client email</label><input id="clientEmail" name="clientEmail" type="email" maxlength="254"></div>
+        <div class="field"><label for="service">Service</label><input id="service" name="service" required maxlength="200"></div>
+        <div class="field"><label for="startDate">Start date</label><input id="startDate" name="startDate" type="date" required></div>
+        <div class="field full"><label for="welcomeMessage">Client welcome message</label><textarea id="welcomeMessage" name="welcomeMessage" required maxlength="2000"></textarea></div>
+      </div>
+      <h2 style="margin-top: 28px">Onboarding tasks</h2>
+      <p class="hero-copy">Edit the copy, dates, or task list. Existing completion status is preserved.</p>
+      <div class="task-list" id="task-list"></div>
+      <button class="button secondary small" id="add-task" type="button">+ Add task</button>
+      <div class="form-actions">
+        <label class="checkbox-label"><input id="published" type="checkbox"> Publish client portal</label>
+        <button class="button" id="save-workflow" type="submit">Save changes</button>
+        <button class="button secondary" id="publish-workflow" type="button">Save &amp; publish</button>
+        <a class="button secondary portal-link" id="portal-link" href="#" target="_blank" rel="noreferrer" hidden>Open client portal</a>
+      </div>
+      <p class="form-message" id="form-message" role="status"></p>
+    </form>
+  </main>
+  <script src="/edit.js"></script>
+</body>
+</html>

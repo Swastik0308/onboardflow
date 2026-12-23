@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: onboardflow
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 22.12.0
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: DATA_FILE
+        value: data/onboardflow.json
+      - key: MCP_AUTH_TOKEN
+        generateValue: true
+
+# Render free web services have an ephemeral filesystem and may spin down.
+# JSON data can be lost after a spin-down or redeploy. A persistent disk
+# requires a paid Render plan and is intentionally not configured here.
